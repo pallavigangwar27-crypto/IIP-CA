@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KIET Annual Attendance Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="brand">
+        <div class="logo">K</div>
+
+        <div>
+            <h1>KIET GROUP OF INSTITUTIONS</h1>
+            <p>Smart Student Attendance Management System</p>
+        </div>
+    </div>
+
+    <span class="portal">TEACHER PORTAL</span>
+</header>
+
+<main class="container">
+
+    <!-- WELCOME -->
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">ACADEMIC YEAR 2026–27</p>
+            <h2>Welcome, Teacher! 👋</h2>
+            <p>Manage and monitor student attendance throughout the year.</p>
+        </div>
+
+        <div class="year-box">
+            <span>Academic Session</span>
+            <strong>July 2026 – June 2027</strong>
+        </div>
+    </section>
+
+    <!-- ADD STUDENT -->
+    <section class="panel">
+        <h2>➕ Student Management</h2>
+
+        <div class="input-row">
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter student full name"
+            >
+
+            <button class="primary-btn" onclick="addStudent()">
+                + Add Student
+            </button>
+        </div>
+    </section>
+
+    <!-- DAILY ATTENDANCE -->
+    <section class="panel">
+        <h2>📅 Daily Attendance</h2>
+
+        <div class="input-row">
+            <input type="date" id="attendanceDate">
+
+            <button class="secondary-btn" onclick="goToToday()">
+                Go to Today
+            </button>
+
+            <button class="download-btn" onclick="downloadDailyReport()">
+                Download Daily Report
+            </button>
+        </div>
+
+        <p class="hint" id="selectedDateLabel"></p>
+    </section>
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-grid">
+
+        <div class="summary-card blue">
+            <span>👥 Total Students</span>
+            <h2 id="totalCount">0</h2>
+            <p>Registered students</p>
+        </div>
+
+        <div class="summary-card green">
+            <span>✅ Present</span>
+            <h2 id="presentCount">0</h2>
+            <p>Selected date</p>
+        </div>
+
+        <div class="summary-card red">
+            <span>❌ Absent</span>
+            <h2 id="absentCount">0</h2>
+            <p>Selected date</p>
+        </div>
+
+        <div class="summary-card purple">
+            <span>📊 Attendance Rate</span>
+            <h2 id="dailyRate">0%</h2>
+            <p>Of marked attendance</p>
+        </div>
+
+    </section>
+
+    <!-- STUDENT TABLE -->
+    <section class="panel">
+        <h2>📋 Student Attendance Records</h2>
+
+        <div class="tools-row">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search student..."
+                oninput="renderDailyTable()"
+            >
+
+            <select id="statusFilter" onchange="renderDailyTable()">
+                <option value="All">All Students</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Not Marked">Not Marked</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Student Name</th>
+                        <th>Status</th>
+                        <th>Mark Attendance</th>
+                        <th>Yearly %</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage" class="empty">
+            No students found. Add a student to get started!
+        </p>
+    </section>
+
+    <!-- MONTHLY REPORT -->
+    <section class="panel">
+        <div class="section-heading">
+            <h2>📆 Monthly Attendance Report</h2>
+
+            <select id="monthSelect" onchange="renderMonthlyReport()">
+            </select>
+        </div>
+
+        <div class="report-cards">
+
+            <div class="mini-card">
+                <span>Present</span>
+                <h3 id="monthPresent">0</h3>
+            </div>
+
+            <div class="mini-card">
+                <span>Absent</span>
+                <h3 id="monthAbsent">0</h3>
+            </div>
+
+            <div class="mini-card">
+                <span>Marked Records</span>
+                <h3 id="monthMarked">0</h3>
+            </div>
+
+            <div class="mini-card">
+                <span>Attendance Rate</span>
+                <h3 id="monthRate">0%</h3>
+            </div>
+
+        </div>
+
+        <h3 class="subheading">Student-wise Monthly Report</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Present Days</th>
+                        <th>Absent Days</th>
+                        <th>Attendance %</th>
+                    </tr>
+                </thead>
+
+                <tbody id="monthlyTable"></tbody>
+            </table>
+        </div>
+
+        <button class="download-btn" onclick="downloadMonthlyReport()">
+            ⬇ Download Monthly Report
+        </button>
+    </section>
+
+    <!-- YEARLY REPORT -->
+    <section class="panel yearly-panel">
+        <div class="section-heading">
+            <div>
+                <h2>🏆 Annual Attendance Report</h2>
+                <p class="hint">Complete academic year: July 2026 – June 2027</p>
+            </div>
+
+            <button class="download-btn" onclick="downloadYearlyReport()">
+                ⬇ Download Yearly Report
+            </button>
+        </div>
+
+        <div class="report-cards">
+
+            <div class="mini-card">
+                <span>Total Present</span>
+                <h3 id="yearPresent">0</h3>
+            </div>
+
+            <div class="mini-card">
+                <span>Total Absent</span>
+                <h3 id="yearAbsent">0</h3>
+            </div>
+
+            <div class="mini-card">
+                <span>Marked Records</span>
+                <h3 id="yearMarked">0</h3>
+            </div>
+
+            <div class="mini-card">
+                <span>Annual Rate</span>
+                <h3 id="yearRate">0%</h3>
+            </div>
+
+        </div>
+
+        <h3 class="subheading">Month-wise Attendance</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Marked Records</th>
+                        <th>Attendance %</th>
+                    </tr>
+                </thead>
+
+                <tbody id="yearlyMonthTable"></tbody>
+            </table>
+        </div>
+
+        <h3 class="subheading">Individual Student Annual Report</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Total Marked</th>
+                        <th>Attendance %</th>
+                        <th>Remark</th>
+                    </tr>
+                </thead>
+
+                <tbody id="yearlyStudentTable"></tbody>
+            </table>
+        </div>
+
+        <p class="hint">
+            Attendance percentage is calculated using marked Present and Absent records only.
+            Unmarked dates are not counted.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>KIET GROUP OF INSTITUTIONS</h3>
+        <p>Connecting Life with Learning</p>
+        <p>Student Attendance Management System | 2026–27</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
