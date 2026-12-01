@@ -1,0 +1,1 @@
+A web-based Student Attendance Management System developed using HTML, CSS, and JavaScript to manage student attendance, track daily records, and generate monthly and yearly reports through an interactive dashboard.
